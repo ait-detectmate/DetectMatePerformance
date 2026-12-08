@@ -79,6 +79,19 @@ class TestDrain:
         matched_logs = tree_match.match_batch(logs)
         assert matched_logs.get_all_events_ids() == [0, 1, 0, 0, 0]
 
+    def test_drain_keeps_templates_after_an_empty_log(self) -> None:
+        drain_ = drain.Drain()
+        drain_.add("")
+        drain_.add("hello there general kenobi")
+        drain_.add("hello there captain kenobi")
+
+        tree_match = drain_.generate()
+
+        assert tree_match.get_templates(do_print=False) == ["", "hello there <*> kenobi"]
+        result = tree_match.match_log("hello there sargent kenobi")[0]
+        assert result["EventID"] == 1
+        assert result["Template"] == "hello there <*> kenobi"
+
     def test_num_cases(self):
         drain_ = drain.Drain(depth=1)
         drain_.add("Hello 1ad231b1")

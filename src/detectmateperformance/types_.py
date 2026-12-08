@@ -10,7 +10,9 @@ def _load_file(path: str) -> list[str]:
 
 def _templates_to_list(templates: Templates) -> list[str]:
     temp_list: list[str] = []
-    while (x := templates.get_next_template()) != []:
+    # get_next_template() also returns [] for a template that is empty after cleaning
+    for _ in range(templates.size()):
+        x = templates.get_next_template()
         temp_list.append(" ".join(x).replace("VAR", "<*>"))
 
     return temp_list
@@ -51,8 +53,10 @@ class LogTemplates:
         if self.shape() != other.shape():
             return False
 
-        while (x := self.get_next()) != []:
-            if x != other.get_next():
+        # Compare fresh copies: inst shares its read position with a TreeMatcher built on it
+        mine, theirs = LogTemplates(self.temp_list), LogTemplates(other.temp_list)
+        for _ in range(len(mine)):
+            if mine.get_next() != theirs.get_next():
                 return False
 
         return True
