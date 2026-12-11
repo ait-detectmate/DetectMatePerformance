@@ -1,3 +1,4 @@
+from detectmateperformance.match_tree import TreeMatcher
 from detectmateperformance.types_ import LogTemplates, ParsedLogs, Parsed
 
 
@@ -33,6 +34,12 @@ class TestCaseTemplates:
     def test_eq(self):
         assert LogTemplates(msg) == LogTemplates(msg)
         assert LogTemplates(msg) != LogTemplates(["hi"])
+
+    def test_eq_after_an_empty_template(self):
+        entries = ["Hello <*>", "", "Goodbye <*>"]
+        assert LogTemplates(entries) == LogTemplates(entries)
+        assert LogTemplates(entries) != LogTemplates(["Hello <*>", "", "Ciao <*>"])
+        assert TreeMatcher(LogTemplates(entries)).templates == LogTemplates(entries)
 
 
 class TestCaseParsed:

@@ -247,6 +247,22 @@ TEST(TreeMatchTest, MatchString) {
     delete matcher;
 }
 
+TEST(TreeMatchTest, MatchStringAfterEmptyTemplate) {
+    // "=====" is empty after cleaning, like a blank line; it must not end the list
+    std::deque<std::string> sequences = {"hi there", "=====", "load VAR from VAR"};
+    Templates* temp = new Templates(sequences);
+    MatchTree* matcher = new MatchTree(temp);
+
+    ParsedMessages* result1 = matcher->match_string("load 1213 from disk");
+    EXPECT_EQ(result1->getElemID(0), 2);
+    EXPECT_EQ(result1->getElem(0).log_template, "load VAR from VAR");
+
+    ParsedMessages* result2 = matcher->match_string("hi there");
+    EXPECT_EQ(result2->getElemID(0), 0);
+
+    delete matcher;
+}
+
 TEST(TreeMatchTest, MatchStringWithVar) {
     std::deque<std::string> sequences = {
         "hi there", "hi general VAR VAR kenobi", "load VAR from VAR VAR"
