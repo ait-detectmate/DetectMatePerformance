@@ -1,5 +1,5 @@
 from detectmateperformance.match_tree import TreeMatcher
-from detectmateperformance.types_ import LogTemplates, ParsedLogs, Parsed
+from detectmateperformance.types_ import LogTemplates, ParsedLogs, Parsed, Templates
 
 
 path_temp = "tests/test_data/audit_templates.txt"
@@ -40,6 +40,7 @@ class TestCaseTemplates:
         assert LogTemplates(entries) == LogTemplates(entries)
         assert LogTemplates(entries) != LogTemplates(["Hello <*>", "", "Ciao <*>"])
         assert TreeMatcher(LogTemplates(entries)).templates == LogTemplates(entries)
+        assert LogTemplates(Templates(["Hello VAR", "", "Goodbye VAR"])) == LogTemplates(entries)
 
 
 class TestCaseParsed:
