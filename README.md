@@ -63,3 +63,7 @@ results = matep.metrics.evaluate(
 print(results)  # {'PA': 1.0, 'NED': 1.0, 'TS': 1.0, 'GA': 1.0, 'FR': 1.0}
 
 ```
+
+## Cross-repo checks
+
+Pull requests here run the Ecosystem check from [DetectMateWorkspace](https://github.com/ait-detectmate/DetectMateWorkspace): it tests Performance together with the Library's and the Service's test suites. If a change needs a matching PR in another DetectMate repo, pair them with a line in the PR body, for example `Depends-On: ait-detectmate/DetectMateLibrary#123`. Every push to `development` starts the DetectMateWorkspace lock advance, which records the combination of repo commits that passes together.

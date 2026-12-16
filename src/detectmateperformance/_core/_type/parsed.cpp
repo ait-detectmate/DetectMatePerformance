@@ -3,17 +3,18 @@
 
 ParsedMessages::ParsedMessages(Templates* templates, int n) {
     templates->resetCount();
-    std::string template_ = templates->getNextConcatenate();
+    std::string template_;
 
     this->event_ids.resize(n);
     this->variables.resize(n);
 
-    int i = 0;
-    while (template_ != " ") {
-        this->event_ids_map[template_] = i;
-        this->id_to_template.push_back(template_);
+    // An empty template keeps its place (IDs stay list positions) but gets no ID mapping
+    for (int i = 0; i < templates->size(); i++) {
         template_ = templates->getNextConcatenate();
-        i++;
+        if (template_ != " ") {
+            this->event_ids_map[template_] = i;
+        }
+        this->id_to_template.push_back(template_);
     }
 }
 

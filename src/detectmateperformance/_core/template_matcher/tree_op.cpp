@@ -115,9 +115,14 @@ void addSequence(
 Tree* buildTree(Templates* sequences) {
     Tree* root = new Tree("");
 
-    std::vector<std::string> temp = sequences->getNext();
+    std::vector<std::string> temp;
     std::string full_temp;
-    while (temp.size() > 0) {
+    // getNext() also returns {} for a template that is empty after cleaning
+    for (int k = 0; k < sequences->size(); k++) {
+        temp = sequences->getNext();
+        if (temp.empty()) {
+            continue;
+        }
         full_temp = "";
         for (size_t i = 0; i < temp.size(); i++){
             if (i != 0) {
@@ -126,7 +131,6 @@ Tree* buildTree(Templates* sequences) {
             full_temp += temp[i];
         }
         addSequence(root, temp, full_temp, 0);
-        temp = sequences->getNext();
     }
 
     return root;
