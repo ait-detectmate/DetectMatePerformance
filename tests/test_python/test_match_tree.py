@@ -59,6 +59,14 @@ class TestCaseTreeMatcher:
         assert result[0]["Template"] == "Hello <*> kenobi"
         assert result[0]["ParamList"] == ["there", "general"]
 
+    def test_match_log_empty_template(self):
+        tree_matcher = TreeMatcher(LogTemplates(["", "hello there <*> kenobi"]))
+        log = "hello there sargent kenobi"
+
+        result = tree_matcher.match_log(log, False)
+        assert result[0]["EventID"] == 1
+        assert result[0]["Template"] == "hello there <*> kenobi"
+
     def test_match_batch(self):
         tree_matcher = TreeMatcher(LogTemplates(["Hello`=<*> kenobi"]))
         logs = ["Hello`=there general kenobi", "roger roger"]
